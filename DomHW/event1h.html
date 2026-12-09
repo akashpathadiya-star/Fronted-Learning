@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Password Visibility</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    .box {
+      width: 300px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Login</h2>
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter password"
+    >
+
+    <button id="showBtn">Show Password</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let pass = document.getElementById('password');
+    let showBtn = document.getElementById('showBtn');
+    showBtn.addEventListener('click',function(){
+        if(password.type === 'password'){
+            password.type = ' text';
+            showBtn.textContent = 'Hide Password'
+        }
+        else{
+            password.type='password'
+            showBtn.textContent='Show Password'
+        }
+    })
+  </script>
+
+</body>
+</html>
