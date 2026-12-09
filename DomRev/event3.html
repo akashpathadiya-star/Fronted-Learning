@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Interaction</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    input, select {
+      display: block;
+      padding: 10px;
+      margin: 12px 0;
+      width: 250px;
+    }
+
+    #output {
+      margin-top: 20px;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>User Information</h2>
+
+  <label>Name</label>
+  <input type="text" id="nameInput" placeholder="Enter your name">
+
+  <label>Age</label>
+  <input type="number" id="ageInput" placeholder="Enter your age">
+
+  <label>Choose your course</label>
+  <select id="courseSelect">
+    <option value="">Select a course</option>
+    <option value="MERN">MERN Stack</option>
+    <option value="Python">Python</option>
+    <option value="Java">Java</option>
+  </select>
+
+  <p id="output">Interact with the form to see events.</p>
+
+  <script>
+    // Write your JavaScript here
+  let name = document.getElementById('nameInput');
+name.addEventListener('input', function(){
+    console.log(name.value);
+});
+ name.addEventListener('focus',function(){
+        let p = document.getElementById('output');
+        p.textContent="Name input focused" 
+    })
+     name.addEventListener('blur',function(){
+        let p = document.getElementById('output');
+        p.textContent="Name input lose focus" 
+    })
+    let dropd = document.getElementById('courseSelect');
+    let age = document.getElementById('ageInput');
+    age.addEventListener('input',function(){
+        console.log(age.value-1);
+    })
+  </script>
+</body>
+</html>
