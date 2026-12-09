@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+    .main{
+        display: grid;
+        height: 700px;
+        grid-template-columns: 200px 100px 3fr 2fr;
+        grid-template-rows: 2fr 3fr 2fr;
+        grid-template-areas:
+        "g11" "g12" "g13";
+        gap: 50px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .g11{
+        grid-area: g11;
+    }
+    .g12{
+        grid-area: g12;
+    }
+    .g13{
+        grid-area: g13;
+    }
+    
+    .c1{
+        background-color: greenyellow;
+        width: 100px;
+        height: 100px;
+ 
+    }
+    .c11{
+        background-color: crimson;
+        width: 100px;
+        height: 100px;
+        grid-column: 1/9;
+    }
+   </style>
+</head>
+<body>
+    <div class="main">
+    <div class="c11">
+        1
+    </div>
+    <div class="c1">
+        1
+    </div>
+    <div class="c1">
+        1
+    </div>
+    <div class="c1">
+        1
+    </div>
+    <div class="c1">
+        1
+    </div>
+    <div class="c1">
+        1
+    </div>
+    <div class="c1">
+        1
+    </div>
+    <div class="c1">
+        1
+    </div>
+    <div class="c1">
+        1
+        </div>
+    </div>
+</body>
+</html>
