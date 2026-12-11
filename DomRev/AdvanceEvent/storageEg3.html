@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile Saver</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f2fe;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin-top: 10px;
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .profile {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e0f2fe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Create Your Profile</h2>
+        <input type="text" id="nameInput" placeholder="Enter Name">
+        <input type="email" id="emailInput" placeholder="Enter Email">
+        <input type="number" id="ageInput" placeholder="Enter Age">
+        <button id="saveBtn">Save Profile</button>
+        <button id="loadBtn">Load Profile</button>
+        <div class="profile" id="profileDisplay">
+            <h3>Profile Information</h3>
+            <p>No profile loaded.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let stdInfo = {};
+        let name = document.getElementById('nameInput');
+        let email = document.getElementById('emailInput');
+        let loadBtn = document.getElementById('loadBtn');
+        let Age = document.getElementById('ageInput');
+        let saveBtn = document.getElementById('saveBtn');
+        let profileArea = document.getElementById('profileDisplay');
+
+        saveBtn.addEventListener('click',function(event){
+            stdInfo.name = name.value;
+            stdInfo.email = email.value;
+            stdInfo.age = Age.value;
+            localStorage.setItem('stdDetail',JSON.stringify(stdInfo));
+        })
+        loadBtn.addEventListener('click',function(event){
+               let data = localStorage.getItem('stdDetail');
+               let result = JSON.parse(data);
+                  profileArea.innerHTML = `
+            <h3>Profile Information</h3>
+            <p>Name: ${result.name}</p>
+            <p>Email: ${result.email}</p>
+            <p>Age: ${result.age}</p>
+        `;
+    })
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LocalStorage vs SessionStorage</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f1f5f9;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background-color: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .result {
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Storage Comparison</h2>
+        <input type="text" id="messageInput"
+        placeholder="Enter your message">
+        <h3>LocalStorage</h3>
+        <button id="saveLocal">Save Message</button>
+        <button id="getLocal">Get Message</button>
+
+        <div class="result" id="localResult">
+            LocalStorage message will appear here.
+        </div>
+
+        <h3>SessionStorage</h3>
+
+        <button id="saveSession">Save Message</button>
+        <button id="getSession">Get Message</button>
+
+        <div class="result" id="sessionResult">
+            SessionStorage message will appear here.
+        </div>
+    </div>
+    <script>
+        let input = document.getElementById('messageInput');
+        let saveLocal = document.getElementById('saveLocal');
+        let getLocal = document.getElementById('getLocal');
+        let getSession = document.getElementById('getSession');
+        let saveSession = document.getElementById('saveSession');
+        let localResult = document.getElementById('localResult');
+         let sessionResult = document.getElementById('sessionResult');
+
+        saveLocal.addEventListener('click',function(event){
+            let message = input.value;
+           console.log(message);
+           localStorage.setItem('Name:',message)
+
+        })
+        saveSession.addEventListener('click',function(event){
+            let message = input.value;
+            console.log(message);
+            sessionStorage.setItem('Name',message)
+        })
+       getLocal.addEventListener('click', function() {
+    let data = localStorage.getItem('message');
+    localResult.textContent = data;
+});
+
+
+    </script>
+</body>
+</html>

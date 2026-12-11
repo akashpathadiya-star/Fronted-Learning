@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Manual Drag and Drop</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+        }
+
+        #container {
+            width: 600px;
+            height: 400px;
+            border: 2px solid black;
+            margin: 30px auto;
+            position: relative;
+            background: #eeeeee;
+        }
+
+        #box {
+            width: 100px;
+            height: 100px;
+            background: royalblue;
+            position: absolute;
+            left: 50px;
+            top: 50px;
+            cursor: grab;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h2 align="center">Drag the Box</h2>
+
+    <div id="container">
+
+        <div id="box"></div>
+
+    </div>
+
+    <script>
+
+        let box = document.querySelector("#box");
+
+        let isDragging = false;
+
+        let offsetX = 0;
+        let offsetY = 0;
+
+        box.addEventListener("mousedown", function(event) {
+
+            isDragging = true;
+
+            let rect = box.getBoundingClientRect();
+
+            offsetX = event.clientX - rect.left;
+            offsetY = event.clientY - rect.top;
+
+            box.style.cursor = "grabbing";
+
+        });
+
+        document.addEventListener("mousemove", function(event) {
+
+            if (!isDragging) {
+                return;
+            }
+
+            let container = document.querySelector("#container");
+
+            let containerRect = container.getBoundingClientRect();
+
+            let x = event.clientX - containerRect.left - offsetX;
+            let y = event.clientY - containerRect.top - offsetY;
+
+            box.style.left = x + "px";
+            box.style.top = y + "px";
+
+        });
+
+        document.addEventListener("mouseup", function() {
+
+            isDragging = false;
+
+            box.style.cursor = "grab";
+
+        });
+
+    </script>
+
+</body>
+</html>
