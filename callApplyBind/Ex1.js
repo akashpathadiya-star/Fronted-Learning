@@ -28,9 +28,7 @@ function displayEmployee() {
     console.log("Experience:", this.experience, "years");
 
     let annualSalary = this.monthlySalary * 12;
-
     console.log("Annual Salary:", annualSalary);
-    console.log("----------------------");
 }
 
 
