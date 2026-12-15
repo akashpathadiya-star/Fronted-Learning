@@ -25,13 +25,9 @@ function calculatePerformance() {
 
     console.log(this.name, "Performance:", average.toFixed(2));
 }
-
 calculatePerformance.call(employee1);
-
 calculatePerformance.apply(employee2);
-
 const employeePerformance = calculatePerformance.bind(employee3);
-
 employeePerformance();
 employeePerformance();
 
@@ -42,3 +38,4 @@ function displayEmployeeName() {
 displayEmployeeName.call(employee1);
 displayEmployeeName.call(employee2);
 displayEmployeeName.call(employee3);
+
